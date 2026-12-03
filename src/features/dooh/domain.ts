@@ -27,6 +27,23 @@ export function approveMedia(data: Data, id: string): Data {
   const media = data.media.find(m=>m.id===id);
   return { ...data, media: data.media.map(m=>m.id===id?{...m,status:'Aprovado',reason:''}:m), playlists: data.playlists.map(p=>p.id===media?.targetPlaylistId && !p.items.some(i=>i.mediaId===id) ? {...p,items:[...p.items,{id:`item-${id}`,mediaId:id,start:'',end:'',days:[0,1,2,3,4,5,6],from:'00:00',to:'23:59'}]} : p) };
 }
+/** Registra um Proof-of-Play somente se a mídia ainda está aprovada e agendada na playlist da tela. */
+export function recordPlay(data: Data, screenId: string, mediaId: string, now: Date): Data {
+  const screen = data.screens.find(s => s.id === screenId);
+  const media = data.media.find(m => m.id === mediaId);
+  if (!screen || !media) return data;
+  const playlist = data.playlists.find(p => p.id === screen.playlistId);
+  if (!playableItems(playlist, data.media, now).some(i => i.mediaId === mediaId)) return data;
+  return { ...data, logs: [...data.logs, { id: uid(), timestamp: now.toISOString(), screenId, mediaId, duration: media.duration }] };
+}
+/** Atualiza o heartbeat da tela selecionada e a marca como online. */
+export function heartbeat(data: Data, screenId: string, now: Date): Data {
+  if (!data.screens.some(s => s.id === screenId)) return data;
+  return { ...data, screens: data.screens.map(s => s.id === screenId ? { ...s, online: true, heartbeat: now.toISOString() } : s) };
+}
+export function markOffline(data: Data, screenId: string): Data {
+  return { ...data, screens: data.screens.map(s => s.id === screenId ? { ...s, online: false } : s) };
+}
 export function campaignStatus(c: Campaign, now = new Date()) {
   const today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
   return c.paused ? 'Pausada' : today < c.start ? 'Agendada' : today > c.end ? 'Encerrada' : 'Em veiculação';
