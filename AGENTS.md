@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep DOOH types, scheduling, seed data, and browser persistence behind a feature-level store so a future database adapter can replace local persistence without rewriting views.
+- Render admin content in individually named routes sharing a feature shell; keep the player outside that shell for an uninterrupted display.
+- Record Proof-of-Play only after a scheduled, approved media item completes, and update the selected device heartbeat while its player is running.
