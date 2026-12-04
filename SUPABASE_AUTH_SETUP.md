@@ -9,15 +9,19 @@ Do not expose a service-role or secret API key in browser code.
 
 ## Supabase Auth dashboard
 
-In Authentication → URL Configuration:
+In Authentication → URL Configuration, configure:
 
-- Set Site URL to the deployed Lovable app URL.
-- Add the deployed app URL and its `/**` path as Redirect URLs.
-- During local development, add `http://localhost:3000/**` if that is the local Vite/TanStack Start origin.
+- **Site URL:** `https://innovamidia.lovable.app`
+- **Redirect URL:** `https://innovamidia.lovable.app/**`
+- **Local development (optional):** `http://localhost:3000/**` if that is the local app origin.
 
 Keep email confirmations enabled for sign-up. Configure the confirmation email template to use the Supabase confirmation URL so the SDK can complete the PKCE callback.
 
-The app supports email/password sign-up, email/password sign-in, persistent browser sessions, token refresh, sign-out, and password recovery. Password recovery redirects to `/reset-password`.
+The app sends signup confirmation to the current app origin and password recovery to `/reset-password`.
+
+## Supported authentication
+
+The app supports email/password sign-up, email/password sign-in, persistent browser sessions, automatic token refresh, sign-out, and password recovery.
 
 ## Package installation
 
