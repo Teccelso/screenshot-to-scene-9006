@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnuncianteRouteImport } from './routes/anunciante'
+import { Route as AprovacoesRouteImport } from './routes/aprovacoes'
+import { Route as CampanhasRouteImport } from './routes/campanhas'
+import { Route as MidiasRouteImport } from './routes/midias'
+import { Route as PlayerRouteImport } from './routes/player'
+import { Route as PlaylistsRouteImport } from './routes/playlists'
+import { Route as RelatoriosRouteImport } from './routes/relatorios'
+import { Route as TelasRouteImport } from './routes/telas'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnuncianteRoute = AnuncianteRouteImport.update({
+  id: '/anunciante',
+  path: '/anunciante',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AprovacoesRoute = AprovacoesRouteImport.update({
+  id: '/aprovacoes',
+  path: '/aprovacoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampanhasRoute = CampanhasRouteImport.update({
+  id: '/campanhas',
+  path: '/campanhas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MidiasRoute = MidiasRouteImport.update({
+  id: '/midias',
+  path: '/midias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayerRoute = PlayerRouteImport.update({
+  id: '/player',
+  path: '/player',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlaylistsRoute = PlaylistsRouteImport.update({
+  id: '/playlists',
+  path: '/playlists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RelatoriosRoute = RelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TelasRoute = TelasRouteImport.update({
+  id: '/telas',
+  path: '/telas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/anunciante': typeof AnuncianteRoute
+  '/aprovacoes': typeof AprovacoesRoute
+  '/campanhas': typeof CampanhasRoute
+  '/midias': typeof MidiasRoute
+  '/player': typeof PlayerRoute
+  '/playlists': typeof PlaylistsRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/telas': typeof TelasRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/anunciante': typeof AnuncianteRoute
+  '/aprovacoes': typeof AprovacoesRoute
+  '/campanhas': typeof CampanhasRoute
+  '/midias': typeof MidiasRoute
+  '/player': typeof PlayerRoute
+  '/playlists': typeof PlaylistsRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/telas': typeof TelasRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/anunciante': typeof AnuncianteRoute
+  '/aprovacoes': typeof AprovacoesRoute
+  '/campanhas': typeof CampanhasRoute
+  '/midias': typeof MidiasRoute
+  '/player': typeof PlayerRoute
+  '/playlists': typeof PlaylistsRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/telas': typeof TelasRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/anunciante'
+    | '/aprovacoes'
+    | '/campanhas'
+    | '/midias'
+    | '/player'
+    | '/playlists'
+    | '/relatorios'
+    | '/telas'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/anunciante'
+    | '/aprovacoes'
+    | '/campanhas'
+    | '/midias'
+    | '/player'
+    | '/playlists'
+    | '/relatorios'
+    | '/telas'
+  id:
+    | '__root__'
+    | '/'
+    | '/anunciante'
+    | '/aprovacoes'
+    | '/campanhas'
+    | '/midias'
+    | '/player'
+    | '/playlists'
+    | '/relatorios'
+    | '/telas'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnuncianteRoute: typeof AnuncianteRoute
+  AprovacoesRoute: typeof AprovacoesRoute
+  CampanhasRoute: typeof CampanhasRoute
+  MidiasRoute: typeof MidiasRoute
+  PlayerRoute: typeof PlayerRoute
+  PlaylistsRoute: typeof PlaylistsRoute
+  RelatoriosRoute: typeof RelatoriosRoute
+  TelasRoute: typeof TelasRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/anunciante': {
+      id: '/anunciante'
+      path: '/anunciante'
+      fullPath: '/anunciante'
+      preLoaderRoute: typeof AnuncianteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aprovacoes': {
+      id: '/aprovacoes'
+      path: '/aprovacoes'
+      fullPath: '/aprovacoes'
+      preLoaderRoute: typeof AprovacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campanhas': {
+      id: '/campanhas'
+      path: '/campanhas'
+      fullPath: '/campanhas'
+      preLoaderRoute: typeof CampanhasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midias': {
+      id: '/midias'
+      path: '/midias'
+      fullPath: '/midias'
+      preLoaderRoute: typeof MidiasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/player': {
+      id: '/player'
+      path: '/player'
+      fullPath: '/player'
+      preLoaderRoute: typeof PlayerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/playlists': {
+      id: '/playlists'
+      path: '/playlists'
+      fullPath: '/playlists'
+      preLoaderRoute: typeof PlaylistsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/relatorios': {
+      id: '/relatorios'
+      path: '/relatorios'
+      fullPath: '/relatorios'
+      preLoaderRoute: typeof RelatoriosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/telas': {
+      id: '/telas'
+      path: '/telas'
+      fullPath: '/telas'
+      preLoaderRoute: typeof TelasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnuncianteRoute: AnuncianteRoute,
+  AprovacoesRoute: AprovacoesRoute,
+  CampanhasRoute: CampanhasRoute,
+  MidiasRoute: MidiasRoute,
+  PlayerRoute: PlayerRoute,
+  PlaylistsRoute: PlaylistsRoute,
+  RelatoriosRoute: RelatoriosRoute,
+  TelasRoute: TelasRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
